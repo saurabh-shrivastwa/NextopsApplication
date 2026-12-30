@@ -1,16 +1,18 @@
+
 trigger: none
 
 pool:
   vmImage: ubuntu-latest
 
 stages:
-  - stage: 
-    displayName: ContinousIntegration
+  - stage: CI
+    displayName: ContinuousIntegration
     jobs:
-      - job:
+      - job: Integration
         displayName: Integration
         steps:
-          - script: 
+          - checkout: self
+
           - task: AzureCLI@2
             displayName: Install Terraform and Authenticate to Azure
             inputs:
@@ -18,6 +20,8 @@ stages:
               scriptType: bash
               scriptLocation: inlineScript
               inlineScript: |
+                set -euo pipefail
+
                 echo "Checking Azure authentication..."
                 az account show
 
@@ -29,29 +33,29 @@ stages:
                 wget -O- https://apt.releases.hashicorp.com/gpg | \
                   sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
 
-                echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(. /etc/os-release && echo "$VERSION_CODENAME") main" | \
+                source /etc/os-release
+
+                echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com ${VERSION_CODENAME} main" | \
                   sudo tee /etc/apt/sources.list.d/hashicorp.list
 
                 sudo apt-get update
                 sudo apt-get install -y terraform
 
-                terraform version
-
-                echo "Azure authentication successful!"
-
                 echo "Checking Terraform installation..."
                 terraform version
 
-                echo "Initializing Terraform backend..."
-
+                echo "Changing directory..."
                 cd "$(System.DefaultWorkingDirectory)/env/dev"
+                pwd
 
+                echo "Initializing Terraform backend..."
                 terraform init -input=false
-
-                echo "Terraform initialization completed!"
+                echo "INIT COMPLETED SUCCESSFULLY"
 
                 echo "Checking Terraform formatting..."
                 terraform fmt -check -recursive
+                echo "FMT CHECK COMPLETED SUCCESSFULLY"
 
                 echo "Validating Terraform configuration..."
                 terraform validate
+                echo "VALIDATION COMPLETED SUCCESSFULLY"
