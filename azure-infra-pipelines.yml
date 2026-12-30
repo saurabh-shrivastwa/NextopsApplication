@@ -38,3 +38,14 @@ stages:
                 terraform version
 
                 echo "Azure authentication successful!"
+
+                echo "Checking Terraform installation..."
+                terraform version
+
+                echo "Initializing Terraform backend..."
+
+                cd "$(System.DefaultWorkingDirectory)/env/dev"
+
+                terraform init -input=false
+
+                echo "Terraform initialization completed!"
