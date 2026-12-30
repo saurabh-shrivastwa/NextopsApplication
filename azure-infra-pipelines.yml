@@ -45,7 +45,7 @@ stages:
                 terraform version
 
                 echo "Changing directory..."
-                cd "$(System.DefaultWorkingDirectory)/env/dev"
+                cd "$(System.DefaultWorkingDirectory)/environment/dev"
                 pwd
 
                 echo "Initializing Terraform backend..."
