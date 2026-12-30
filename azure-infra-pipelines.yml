@@ -49,3 +49,9 @@ stages:
                 terraform init -input=false
 
                 echo "Terraform initialization completed!"
+
+                echo "Checking Terraform formatting..."
+                terraform fmt -check -recursive
+
+                echo "Validating Terraform configuration..."
+                terraform validate
