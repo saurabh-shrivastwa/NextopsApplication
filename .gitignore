@@ -1,0 +1,36 @@
+# Local .terraform directories (providers, modules cache)
+**/.terraform/*
+
+# .tfstate files (state can contain secrets)
+*.tfstate
+*.tfstate.*
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Exclude all .tfvars files (uncomment if you track non-secret example/base tfvars)
+#.tfvars
+*.tfvars.json
+
+# Ignore override files (usually used for local testing)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Include override files you do wish to add to version control using negated!
+# !example_override.tf
+
+# Include tfplan files to ignore the risks of accidentally committing them
+*.tfplan*
+
+# Ignore CLI configuration files
+.terraformrc
+terraform.rc
+
+# Local environment / secret files
+.env
+.env.*
+*.pem
+*.key
