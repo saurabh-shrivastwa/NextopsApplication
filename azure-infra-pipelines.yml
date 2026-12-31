@@ -65,3 +65,16 @@ stages:
                 terraform plan -input=false -out=tfplan
 
                 echo "Terraform plan generated successfully!"
+
+  - stage: CD
+    displayName: ContinuousDeployment
+    dependsOn: CI
+    jobs:
+      - deployment: DeployInfrastructure
+        displayName: Deploy NextOps Infrastructure
+        environment: nextops-production
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - script: echo "Environment connection successful"              
