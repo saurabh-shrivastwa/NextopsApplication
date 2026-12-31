@@ -84,4 +84,6 @@ stages:
           runOnce:
             deploy:
               steps:
-                - script: echo "Environment connection successful"              
+              - download: current
+                artifact: terraform-plan
+              - script: echo "Terraform Plan downloaded successfully"             
