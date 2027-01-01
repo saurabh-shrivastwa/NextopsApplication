@@ -125,3 +125,8 @@ stages:
                       cd "$(System.DefaultWorkingDirectory)/environment/dev"
                       terraform init -input=false
                       echo "Checking Terraform installation"
+
+                      echo "Applying Terraform Apply..."
+                      terraform apply -input=false "$(Pipeline.Workspace)/terraform-plan/tfplan"
+
+                      echo "TERRAFORM APPLY COMPLETED SUCCESSFULLY"
