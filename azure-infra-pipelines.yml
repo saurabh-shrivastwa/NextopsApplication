@@ -121,3 +121,6 @@ stages:
 
                       echo "Checking Terraform installation..."
                       terraform version
+
+                      cd "$(System.DefaultWorkingDirectory)/environment/dev"
+                      terraform init -input=false
