@@ -1,4 +1,3 @@
-
 trigger: none
 
 pool:
@@ -88,6 +87,6 @@ stages:
                 artifact: terraform-plan
               - script: echo "Terraform Plan downloaded successfully"             
               - script: |
-                        echo "Checking downloaded Terraform Plan..."
-                        ls -l "$(Pipeline.Workspace)/terraform-plan"
+                  echo "Checking downloaded Terraform Plan..."
+                  ls -l "$(Pipeline.Workspace)/terraform-plan"
                 displayName: Verify Terraform Plan Artifact
